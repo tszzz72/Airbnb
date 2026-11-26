@@ -1,0 +1,157 @@
+/* Button — semantic/layout tokens only. No primitive references (G1). */
+
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  line-height: 1;
+  letter-spacing: var(--tracking-type-body-copy-18pt-semibold);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+/* Sizes */
+.ds-button--full {
+  min-height: calc(var(--spacing) * 12);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 6);
+  font-size: var(--text-type-body-copy-18pt-semibold);
+}
+
+.ds-button--small {
+  min-height: calc(var(--spacing) * 12);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  font-size: var(--text-body-2);
+}
+
+/* Primary variant */
+.ds-button--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: transparent;
+}
+
+.ds-button--primary:hover:not(:disabled):not(.ds-button--loading) {
+  background: var(--color-primary-hover);
+}
+
+.ds-button--primary:active:not(:disabled):not(.ds-button--loading) {
+  background: var(--color-primary-active);
+}
+
+.ds-button--primary:disabled,
+.ds-button--primary[aria-disabled="true"] {
+  background: var(--color-neutral-02);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Secondary variant */
+.ds-button--secondary {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.ds-button--secondary:hover:not(:disabled):not(.ds-button--loading) {
+  background: var(--color-surface);
+}
+
+.ds-button--secondary:active:not(:disabled):not(.ds-button--loading) {
+  background: var(--color-neutral-02);
+}
+
+.ds-button--secondary:disabled,
+.ds-button--secondary[aria-disabled="true"] {
+  background: var(--color-neutral-01);
+  color: var(--color-text-disabled);
+  border-color: var(--color-neutral-03);
+  cursor: not-allowed;
+}
+
+/* Tertiary variant */
+.ds-button--tertiary {
+  background: transparent;
+  color: var(--color-text);
+  border-color: transparent;
+}
+
+.ds-button--tertiary:hover:not(:disabled):not(.ds-button--loading) {
+  background: var(--color-surface);
+}
+
+.ds-button--tertiary:active:not(:disabled):not(.ds-button--loading) {
+  background: var(--color-neutral-02);
+}
+
+.ds-button--tertiary:disabled,
+.ds-button--tertiary[aria-disabled="true"] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Link variant */
+.ds-button--link {
+  background: transparent;
+  color: var(--color-info);
+  border-color: transparent;
+  padding: 0;
+  min-height: auto;
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  text-decoration: none;
+}
+
+.ds-button--link:hover:not(:disabled):not(.ds-button--loading) {
+  text-decoration: underline;
+}
+
+.ds-button--link:active:not(:disabled):not(.ds-button--loading) {
+  color: var(--color-primary-active);
+}
+
+.ds-button--link:disabled,
+.ds-button--link[aria-disabled="true"] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Focus state — all variants */
+.ds-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.ds-button--link:focus-visible {
+  outline: 2px solid var(--color-info);
+  outline-offset: 2px;
+}
+
+/* Loading state */
+.ds-button--loading {
+  cursor: wait;
+  pointer-events: none;
+}
+
+.ds-button__spinner {
+  display: inline-block;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-full);
+  animation: ds-button-spin 0.6s linear infinite;
+}
+
+@keyframes ds-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
