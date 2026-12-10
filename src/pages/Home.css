@@ -87,6 +87,7 @@ nav.ds-home__nav .ds-navigation__actions {
   position: relative;
   height: 426px !important;
   width: 100% !important;
+  overflow: visible !important;
 }
 
 .ds-home__hero-background {
@@ -225,7 +226,7 @@ nav.ds-home__nav .ds-navigation__actions {
   font-weight: 590;
 }
 
-/* ── Search Bar — Expanded Navigation, scroll-triggered animation ── */
+/* ── Search Bar — Expanded Navigation, fixed position in hero ── */
 /* Note: .ds-home__search-bar is applied TO the <nav> that also has .ds-navigation — same element */
 .ds-home__search-bar {
   position: absolute;
@@ -234,7 +235,7 @@ nav.ds-home__nav .ds-navigation__actions {
   transform: translateX(-50%);
   z-index: 10;
   width: auto !important;
-  max-width: none !important;
+  max-width: calc(100% - 80px) !important;
   padding: 0 !important;
   box-sizing: border-box;
   background: transparent !important;
@@ -243,31 +244,6 @@ nav.ds-home__nav .ds-navigation__actions {
   -webkit-backdrop-filter: none !important;
   box-shadow: none !important;
   margin-top: 0;
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Scroll-expanded state: moves to fixed position below header */
-.ds-home__search-bar--expanded {
-  position: fixed !important;
-  top: 80px !important;
-  bottom: auto !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  max-width: 900px !important;
-  width: calc(100% - 160px) !important;
-  padding: 0 40px !important;
-  animation: searchExpand 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-@keyframes searchExpand {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
 }
 
 /* Remove grey blur from pseudo-elements */
@@ -285,7 +261,7 @@ nav.ds-home__search-bar.ds-navigation,
 nav.ds-home__search-bar.ds-navigation--expanded {
   display: flex !important;
   justify-content: center !important;
-  width: 100% !important;
+  width: auto !important;
   min-width: unset !important;
   max-width: 100% !important;
   padding: 0 !important;
@@ -298,23 +274,10 @@ nav.ds-home__search-bar.ds-navigation--expanded {
   grid-template-columns: unset !important;
 }
 
-/* Expanded bar pill — exact Figma CSS */
+/* Expanded bar pill — let Navigation component handle sizing (743px) */
 nav.ds-home__search-bar .ds-navigation__expanded-bar,
 .ds-home__search-bar .ds-navigation__expanded-bar {
-  display: flex !important;
-  padding: 0 6px !important;
-  align-items: center !important;
-  gap: 1px !important;
-  border-radius: 500px !important;
-  border: 1px solid #D3D3D3 !important;
-  background: #FFFFFF !important;
-  height: 64px;
-  width: 100% !important;
-  min-width: unset !important;
-  max-width: 100% !important;
-  box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.12) !important;
-  margin: 0 auto !important;
-  transition: box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Styles inherited from Navigation.css */
 }
 
 /* Respect prefers-reduced-motion */
@@ -586,6 +549,10 @@ nav.ds-home__search-bar .ds-navigation__expanded-bar,
 
 .ds-home__footer-privacy-icon {
   margin-left: 4px;
+  width: 26px;
+  height: 12px;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 .ds-home__footer-bottom-right {

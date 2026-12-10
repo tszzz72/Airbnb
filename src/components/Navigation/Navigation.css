@@ -230,26 +230,29 @@
   white-space: nowrap;
 }
 
-/* Expanded Stays Navigation */
+/* Expanded Stays Navigation — exact Figma node 2303-775 */
 .ds-navigation--expanded {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
-  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 20);
+  padding: 0;
   background: transparent;
   width: 100%;
-  height: calc(var(--spacing) * 16);
+  height: auto;
 }
 
 .ds-navigation__expanded-bar {
   display: flex;
   align-items: center;
-  border: 1px solid var(--color-neutral-02);
-  border-radius: calc(var(--spacing) * 125);
+  gap: 1px;
+  border: 1px solid var(--color-neutral-03);
+  border-radius: 500px;
   background: var(--color-surface-raised);
-  width: calc(var(--spacing) * 186);
-  min-width: calc(var(--spacing) * 186);
-  height: calc(var(--spacing) * 16);
+  width: 743px;
+  min-width: 743px;
+  max-width: 100%;
+  height: 64px;
+  padding: 0 6px;
   box-sizing: border-box;
   box-shadow: var(--shadow-sm);
 }
@@ -257,34 +260,62 @@
 .ds-navigation__expanded-field {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--spacing) * 1);
-  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 6);
-  flex: 1;
+  gap: 4px;
+  padding: 14px 24px;
   justify-content: center;
+  background: transparent;
+  border-radius: 0;
+}
+
+.ds-navigation__expanded-field:first-child {
+  border-radius: 500px 0 0 500px;
 }
 
 .ds-navigation__expanded-field--who {
-  flex: 1.2;
+  width: 209px;
+  flex: none;
+}
+
+.ds-navigation__expanded-field:nth-child(1) {
+  width: 209px;
+  flex: none;
+}
+
+.ds-navigation__expanded-field:nth-child(3) {
+  width: 129px;
+  flex: none;
+}
+
+.ds-navigation__expanded-field:nth-child(5) {
+  width: 129px;
+  flex: none;
 }
 
 .ds-navigation__field-label {
-  font-size: var(--text-type-body-copy-12pt-regular);
+  font-family: "SF Pro", var(--font-sans);
+  font-size: 12px;
   font-weight: 590;
   color: var(--color-text);
   line-height: 1;
 }
 
 .ds-navigation__field-value {
-  font-size: var(--text-type-body-copy-14pt-regular);
+  font-family: "SF Pro", var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
   color: var(--color-text-secondary);
   line-height: 1;
   white-space: nowrap;
 }
 
 .ds-navigation--expanded .ds-navigation__search-button {
-  margin-right: calc(var(--spacing) * 2);
-  width: calc(var(--spacing) * 12);
-  height: calc(var(--spacing) * 12);
+  margin: 0;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .ds-navigation--expanded .ds-navigation__search-button img {
