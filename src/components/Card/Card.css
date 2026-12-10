@@ -1,21 +1,568 @@
-/* Card — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
-/* 표면색(surface)이 배경색(bg)과 같을 수 있으므로 경계는 테두리·그림자로 만든다. */
+/* Card — semantic/layout tokens only. No primitive references (G1). */
+
 .ds-card {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--spacing) * 2);
-  padding: calc(var(--spacing) * 4);
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-lg);
   font-family: var(--font-sans);
-  font-size: var(--text-body-2);
-  line-height: var(--leading-normal);
-  background: var(--color-surface-raised);
-  box-shadow: var(--shadow-sm);
   color: var(--color-text);
+  position: relative;
 }
 
 .ds-card:focus-visible {
-  outline: var(--border-width-thick) solid var(--color-primary);
-  outline-offset: var(--border-width-thick);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-lg);
+}
+
+/* Default Card - 303×387 */
+.ds-card--default {
+  width: 303px;
+  height: 387px;
+}
+
+.ds-card__image-container {
+  position: relative;
+  width: 100%;
+  height: 287px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.ds-card__image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--color-border-strong);
+}
+
+.ds-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-card__heart {
+  position: absolute;
+  top: calc(var(--spacing) * 4);
+  right: calc(var(--spacing) * 4);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.ds-card__heart:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-full);
+}
+
+.ds-card__dots {
+  position: absolute;
+  bottom: calc(var(--spacing) * 3);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ds-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  padding-top: calc(var(--spacing) * 4);
+}
+
+.ds-card__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ds-card__title {
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: 590;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.ds-card__subtitle {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: 400;
+  color: var(--color-neutral-08);
+  margin: 0;
+}
+
+.ds-card__dates {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: 400;
+  color: var(--color-neutral-08);
+  margin: 0;
+}
+
+.ds-card__rating {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  color: var(--color-text);
+}
+
+.ds-card__price {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  color: var(--color-text);
+  margin: 0;
+  text-align: right;
+}
+
+.ds-card__price-amount {
+  font-size: var(--text-type-body-copy-18pt-semibold);
+  font-weight: 590;
+}
+
+/* Sleep Card - 319×268 */
+.ds-card--sleep {
+  width: 319px;
+  height: 268px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sleep image area - 319×212px grey rounded box */
+.ds-card__sleep-image {
+  width: 100%;
+  height: 212px;
+  background: var(--color-border-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Sleep content area */
+.ds-card__sleep-content {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  padding-top: calc(var(--spacing) * 4);
+}
+
+/* Sleep title - 16pt medium (510) */
+.ds-card__sleep-title {
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: 510;
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* Sleep subtitle - 14pt regular gray */
+.ds-card__sleep-subtitle {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: 400;
+  color: var(--color-neutral-08);
+  margin: 0;
+}
+
+/* Reservation Card - 373×auto (full height, not cut off) */
+.ds-card--reservation {
+  width: 373px;
+  height: auto;
+  min-height: 532px;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.ds-card__reservation-container {
+  position: relative;
+  width: 100%;
+  height: auto;
+  padding: calc(var(--spacing) * 6);
+}
+
+/* Price header with rating on right */
+.ds-card__reservation-price-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: calc(var(--spacing) * 6);
+}
+
+.ds-card__reservation-price-left {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-card__reservation-original-price {
+  position: relative;
+}
+
+.ds-card__reservation-price-strikethrough {
+  font-size: var(--text-type-header-22pt-semibold);
+  font-weight: 590;
+  color: var(--color-text-secondary);
+}
+
+.ds-card__reservation-strikethrough-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+}
+
+.ds-card__reservation-discounted-price {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-card__reservation-gradient-text {
+  font-size: var(--text-type-header-22pt-semibold);
+  font-weight: 590;
+  background-image: var(--gradient-card-type-reservation-card-1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ds-card__reservation-night-label {
+  font-size: var(--text-type-body-copy-16pt-regular);
+  color: var(--color-text);
+}
+
+/* Rating row (now inside price header) */
+.ds-card__reservation-rating-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-card__reservation-rating {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+  font-size: var(--text-type-body-copy-14pt-regular);
+}
+
+.ds-card__reservation-dot {
+  flex-shrink: 0;
+}
+
+.ds-card__reservation-reviews {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  color: var(--color-neutral-08);
+}
+
+/* Merged dates and guests box */
+.ds-card__reservation-dates-guests {
+  border: 1px solid var(--color-text-secondary);
+  border-radius: var(--radius-lg);
+  margin-bottom: calc(var(--spacing) * 6);
+  overflow: hidden;
+}
+
+/* Date picker area (inside merged box) */
+.ds-card__reservation-dates {
+  display: flex;
+  position: relative;
+  padding: calc(var(--spacing) * 3);
+}
+
+.ds-card__reservation-date-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-card__reservation-date-box--left {
+  border-right: 1px solid var(--color-text-secondary);
+  padding-right: calc(var(--spacing) * 3);
+}
+
+.ds-card__reservation-date-box--right {
+  padding-left: calc(var(--spacing) * 3);
+}
+
+.ds-card__reservation-date-label {
+  font-size: var(--text-type-mirco-text-10pt-semibold);
+  font-weight: 590;
+  color: var(--color-text);
+}
+
+.ds-card__reservation-date-value {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  color: var(--color-neutral-08);
+}
+
+.ds-card__reservation-calendar-icon {
+  position: absolute;
+  right: calc(var(--spacing) * 3);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Divider between dates and guests */
+.ds-card__reservation-dates-guests-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--color-text-secondary);
+}
+
+/* Guests section (white background inside merged box) */
+.ds-card__reservation-guests {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  padding: calc(var(--spacing) * 3);
+  background: var(--color-surface-raised);
+}
+
+.ds-card__reservation-guests-label {
+  font-size: var(--text-type-mirco-text-10pt-semibold);
+  font-weight: 590;
+  color: var(--color-text);
+}
+
+.ds-card__reservation-guests-value {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  color: var(--color-neutral-08);
+}
+
+/* Reserve button */
+.ds-card__reservation-reserve-btn {
+  width: 100%;
+  height: 56px;
+  background-image: var(--gradient-card-type-reservation-card-2);
+  background-size: cover;
+  background-repeat: no-repeat;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--color-on-primary);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: 590;
+  cursor: pointer;
+  margin-bottom: calc(var(--spacing) * 4);
+}
+
+.ds-card__reservation-reserve-btn:hover {
+  opacity: 0.9;
+}
+
+/* Notice */
+.ds-card__reservation-notice {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  color: var(--color-neutral-08);
+  text-align: center;
+  margin: 0 0 calc(var(--spacing) * 6) 0;
+}
+
+/* Price breakdown */
+.ds-card__reservation-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+  margin-bottom: calc(var(--spacing) * 6);
+}
+
+.ds-card__reservation-breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ds-card__reservation-breakdown-label {
+  font-size: var(--text-type-body-copy-16pt-regular);
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.ds-card__reservation-breakdown-value {
+  font-size: var(--text-type-body-copy-16pt-regular);
+  color: var(--color-text);
+}
+
+.ds-card__reservation-breakdown-value--discount {
+  color: var(--color-success);
+}
+
+/* Total */
+.ds-card__reservation-total-line {
+  width: 100%;
+  margin-bottom: calc(var(--spacing) * 6);
+}
+
+.ds-card__reservation-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ds-card__reservation-total-label {
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: 590;
+  color: var(--color-text);
+}
+
+.ds-card__reservation-total-value {
+  font-size: var(--text-type-body-copy-16pt-regular);
+  color: var(--color-text);
+}
+
+/* Reservation Confirmation Card - 477×509 */
+.ds-card--confirmation {
+  width: 477px;
+  min-height: 509px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/* Discount Card - 303×415 */
+.ds-card--discount {
+  width: 303px;
+  height: 415px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Discount image container - grey rounded box */
+.ds-card--discount .ds-card__image-container {
+  width: 100%;
+  height: 287px;
+  border-radius: var(--radius-lg);
+  position: relative;
+  flex-shrink: 0;
+  background: var(--color-border-strong);
+}
+
+/* Superhost badge */
+.ds-card__discount-superhost {
+  position: absolute;
+  top: calc(var(--spacing) * 4);
+  left: calc(var(--spacing) * 4);
+  background: var(--color-surface-raised);
+  border-radius: 13px;
+  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: 590;
+  color: var(--color-text);
+  z-index: 1;
+}
+
+/* Discount dots - below image */
+.ds-card--discount .ds-card__dots {
+  position: absolute;
+  bottom: calc(var(--spacing) * 3);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Discount content area */
+.ds-card__discount-content {
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--spacing) * 3);
+  flex: 1;
+}
+
+/* Discount info section */
+.ds-card__discount-info {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-card__discount-bed {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  color: var(--color-neutral-08);
+  margin: 0;
+}
+
+/* Discount rating - inline with title */
+.ds-card__discount-rating {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  color: var(--color-text);
+}
+
+/* Discount title row - title left, rating right */
+.ds-card__discount-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+/* Discount price section - bottom right */
+.ds-card__discount-price-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: auto;
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-card__discount-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--spacing) * 2);
+}
+
+.ds-card__discount-original-price {
+  position: relative;
+  font-size: var(--text-type-body-copy-14pt-regular);
+  color: var(--color-neutral-08);
+}
+
+.ds-card__discount-strikethrough-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.ds-card__discount-price {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  margin: 0;
+  background-image: var(--gradient-card-type-discount-card-1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ds-card__discount-price-amount {
+  font-size: var(--text-type-body-copy-18pt-semibold);
+  font-weight: 590;
+  background-image: var(--gradient-card-type-discount-card-1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ds-card__discount-night {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  color: var(--color-neutral-08);
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: var(--color-neutral-08);
+}
+
+/* Saved amount - right aligned */
+.ds-card__discount-saved {
+  font-size: var(--text-type-body-copy-13pt-regular);
+  color: var(--color-success);
+  margin: 0;
+  text-align: right;
+}
+
+/* Map Card - 327×289 */
+.ds-card--map {
+  width: 327px;
+  height: 289px;
+  border-radius: var(--radius-lg);
 }

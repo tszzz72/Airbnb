@@ -1,7 +1,18 @@
 {
   "schema_version": 1,
   "entry": null,
-  "title": null,
+  "title": "Home",
   "locale": "en",
-  "routes": []
+  "routes": [
+    {
+      "path": "/",
+      "title": "Home",
+      "component": "src/pages/Home.tsx"
+    },
+    {
+      "path": "/listing",
+      "title": "Listing Detail",
+      "component": "src/pages/ListingDetail.tsx"
+    }
+  ]
 }

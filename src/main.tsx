@@ -1,21 +1,24 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import App from "./App";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import ListingDetail from "./pages/ListingDetail";
 import { DsLocaleProvider } from "./lib/i18n";
-import config from "../web.config.json";
 import "./tokens/tokens.css";
-import { registerFonts } from "./assets/fonts";
-
-// 웹사이트는 실제로 쓰는 글꼴만 브라우저가 내려받는다.
-registerFonts({ preload: false });
+import "./assets/fonts";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("웹 앱 root 요소를 찾을 수 없습니다.");
 
 createRoot(root).render(
   <StrictMode>
-    <DsLocaleProvider locale={config.locale === "ko" ? "ko" : "en"}>
-      <App />
+    <DsLocaleProvider locale="en">
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/listing" element={<ListingDetail />} />
+        </Routes>
+      </BrowserRouter>
     </DsLocaleProvider>
   </StrictMode>,
 );

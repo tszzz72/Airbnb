@@ -99,6 +99,18 @@ export const Small: Story = {
   args: { size: "small" },
 };
 
+export const Focus: Story = {
+  args: { variant: "primary" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const button = canvas.getByTestId("ds-button");
+    // Move focus to the button using Tab key
+    await userEvent.tab();
+    // Check that the button has focus
+    await expect(button).toHaveFocus();
+  },
+};
+
 /** All Figma variants side by side for comparison */
 export const Matrix: Story = {
   parameters: { controls: { disable: true } },

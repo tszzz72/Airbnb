@@ -1,0 +1,131 @@
+/* Review — exact Figma node 2342:4768 specs */
+
+.ds-review {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Review variant (with avatar, name, date, comment) — Figma: 567px wide, 102px tall */
+.ds-review--review {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+  max-width: calc(var(--spacing) * 141.75);
+  position: relative;
+  min-height: calc(var(--spacing) * 25.5);
+}
+
+.ds-review__header {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 3);
+  position: relative;
+}
+
+.ds-review__avatar-container {
+  width: calc(var(--spacing) * 10);
+  height: calc(var(--spacing) * 10);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.ds-review__avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-neutral-03);
+  object-fit: cover;
+  display: block;
+}
+
+.ds-review__content {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 0.5);
+  padding-top: calc(var(--spacing) * 0.5);
+}
+
+.ds-review__name {
+  font-family: "SF Pro", var(--font-sans);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: 590;
+  color: var(--color-text);
+  margin: 0;
+  line-height: 1;
+}
+
+.ds-review__date {
+  font-family: "SF Pro", var(--font-sans);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  margin: 0;
+  line-height: 1;
+}
+
+.ds-review__comment {
+  font-family: "SF Pro", var(--font-sans);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: 400;
+  color: var(--color-text);
+  margin: 0;
+  line-height: 1.45;
+  max-width: calc(var(--spacing) * 141.75);
+}
+
+/* Scale variant (rating bars) — Figma: 629px wide, gap 8px between rows */
+.ds-review--scale {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+.ds-review__row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+}
+
+.ds-review__label {
+  width: calc(var(--spacing) * 43.5);
+  font-family: "SF Pro", var(--font-sans);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: 400;
+  color: var(--color-text);
+  flex-shrink: 0;
+}
+
+.ds-review__bar-container {
+  position: relative;
+  width: calc(var(--spacing) * 26);
+  height: calc(var(--spacing) * 1);
+  flex-shrink: 0;
+}
+
+.ds-review__bar-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-neutral-03);
+  border-radius: calc(var(--spacing) * 1);
+}
+
+.ds-review__bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--color-text);
+  border-radius: calc(var(--spacing) * 1);
+}
+
+.ds-review__score {
+  font-family: "SF Pro", var(--font-sans);
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: 510;
+  color: var(--color-text);
+  min-width: calc(var(--spacing) * 8);
+  line-height: calc(var(--spacing) * 6.5);
+}
